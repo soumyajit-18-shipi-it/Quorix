@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  --background: #17181F;
+  --foreground: #FFFFFF;
+  --primary: #D8125B;
+  --secondary: #2C2E39;
+  --card: #23252E;
+  --muted: #B7BBC7;
+  --accent-glow: rgba(216, 18, 91, 0.4);
+  --radius: 24px;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-card: var(--card);
+  --color-muted-text: var(--muted);
+  --color-accent-glow: var(--accent-glow);
+  --radius-3xl: 24px;
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(23, 24, 31, 0.5);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(44, 46, 57, 0.8);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(216, 18, 91, 0.6);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism helpers */
+.glass {
+  background: rgba(35, 37, 46, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-hover:hover {
+  background: rgba(35, 37, 46, 0.8);
+  border-color: rgba(216, 18, 91, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(216, 18, 91, 0.1);
+}
+
+/* Glowing text and buttons */
+.glow-primary {
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.glow-primary-hover:hover {
+  box-shadow: 0 0 25px rgba(216, 18, 91, 0.7);
+  border-color: rgba(216, 18, 91, 0.8);
+}
+
+/* Glowing text */
+.text-glow {
+  text-shadow: 0 0 8px rgba(216, 18, 91, 0.5);
+}
+
+/* Code block styles */
+pre {
+  background: #121318 !important;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+code {
+  font-family: 'Fira Code', 'Courier New', Courier, monospace;
+  font-size: 0.9em;
+}
+
+/* Blobs animations */
+@keyframes float-blob-1 {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes float-blob-2 {
+  0% {
+    transform: translate(0px, 0px) scale(1.1);
+  }
+  33% {
+    transform: translate(-40px, 40px) scale(0.9);
+  }
+  66% {
+    transform: translate(30px, -20px) scale(1.05);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1.1);
+  }
+}
+
+.blob-1 {
+  animation: float-blob-1 20s infinite ease-in-out;
+}
+
+.blob-2 {
+  animation: float-blob-2 25s infinite ease-in-out;
+}
